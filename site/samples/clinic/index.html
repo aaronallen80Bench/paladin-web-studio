@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindred Motion Physical Therapy | Sample design by Paladin Web Studio</title>
+<meta name="description" content="Sample website for a fictional physical therapy clinic, designed by Paladin Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#10304f; --navy-2:#3d5672; --teal:#0b6e78; --teal-dark:#085860; --sky:#e9f4f6; --sky-2:#d4eaee; --line:#dbe6ea; --sun:#ffc94d; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  #book :focus-visible { outline-color:var(--sun); }
+  .book-card :focus-visible { outline-color:var(--navy); }
+  body { margin:0; font-family:"Plus Jakarta Sans", system-ui, sans-serif; color:var(--navy); background:#fff; font-size:17px; line-height:1.6; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:var(--teal); }
+  h1,h2,h3 { line-height:1.15; margin:0 0 .45em; letter-spacing:-.02em; }
+  h1 { font-size:clamp(2.2rem,5vw,3.5rem); font-weight:800; }
+  h2 { font-size:clamp(1.8rem,3.5vw,2.5rem); font-weight:800; }
+  h3 { font-size:1.15rem; font-weight:700; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+  .sample-bar { background:#1b2733; color:#e5edf3; font-size:.82rem; text-align:center; padding:7px 12px; }
+  .sample-bar a { color:#9fdde4; }
+  .topbar { background:var(--navy); color:#d7e3ee; font-size:.88rem; }
+  .topbar .wrap { display:flex; justify-content:space-between; gap:12px; padding-top:7px; padding-bottom:7px; flex-wrap:wrap; }
+  .topbar a { color:#fff; text-decoration:none; font-weight:600; }
+  header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand { display:flex; gap:10px; align-items:center; text-decoration:none; color:var(--navy); font-weight:800; font-size:1.12rem; line-height:1.1; }
+  .brand small { display:block; font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); }
+  .brand svg { width:40px; height:40px; flex:none; }
+  nav.main { display:flex; gap:24px; align-items:center; }
+  nav.main a { color:var(--navy); text-decoration:none; font-weight:600; font-size:.95rem; }
+  nav.main a.btn { color:#fff; }
+  @media (max-width:860px){ nav.main a:not(.btn){ display:none; } }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--teal); color:#fff; text-decoration:none; font:inherit; font-weight:700; padding:13px 22px; border-radius:12px; border:0; cursor:pointer; }
+  .btn:hover { background:var(--teal-dark); color:#fff; }
+  .btn.outline { background:#fff; color:var(--navy); border:2px solid var(--line); }
+  .btn.small { padding:9px 16px; font-size:.92rem; }
+
+  .hero { background:linear-gradient(180deg, var(--sky) 0%, #fff 100%); padding:56px 0 70px; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; }
+  .hero p.lead { font-size:1.15rem; color:var(--navy-2); max-width:520px; }
+  .hero .ctas { display:flex; gap:12px; flex-wrap:wrap; margin:26px 0 22px; }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .pills span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.88rem; font-weight:600; }
+  .hero-img { position:relative; }
+  .hero-img img { border-radius:24px; aspect-ratio:4/3; object-fit:cover; width:100%; box-shadow:0 20px 40px rgba(16,48,79,.15); }
+  .hero-img .float { position:absolute; right:-14px; bottom:-20px; background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 10px 30px rgba(16,48,79,.15); font-size:.9rem; }
+  .hero-img .float b { display:block; font-size:1rem; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:34px; } .hero{ padding-top:36px; } .hero-img .float{ right:10px; } }
+
+  section { padding:80px 0; }
+  .eyebrow { color:var(--teal); font-weight:700; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; margin-bottom:8px; }
+  .muted { color:var(--navy-2); }
+  .services { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px; }
+  @media (max-width:900px){ .services{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .services{ grid-template-columns:1fr; } }
+  .svc { border:1px solid var(--line); border-radius:18px; padding:24px; background:#fff; }
+  .svc .ic { width:46px; height:46px; border-radius:12px; background:var(--sky); display:grid; place-items:center; margin-bottom:14px; }
+  .svc .ic svg { width:24px; height:24px; }
+  .svc p { margin:0; color:var(--navy-2); font-size:.95rem; }
+
+  .alt { background:var(--sky); }
+  .expect { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .expect img { border-radius:22px; aspect-ratio:3/2; object-fit:cover; }
+  .expect ol { list-style:none; counter-reset:s; padding:0; margin:20px 0 0; }
+  .expect li { counter-increment:s; position:relative; padding:0 0 18px 54px; }
+  .expect li::before { content:counter(s); position:absolute; left:0; top:0; width:38px; height:38px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:800; }
+  @media (max-width:900px){ .expect{ grid-template-columns:1fr; gap:30px; } }
+
+  .team { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px; }
+  @media (max-width:760px){ .team{ grid-template-columns:1fr; } }
+  .person { display:flex; gap:16px; align-items:center; border:1px solid var(--line); border-radius:18px; padding:20px; }
+  .avatar { width:62px; height:62px; border-radius:50%; background:var(--sky-2); color:var(--navy); display:grid; place-items:center; font-weight:800; font-size:1.2rem; flex:none; }
+  .person p { margin:0; font-size:.9rem; color:var(--navy-2); line-height:1.4; }
+
+  /* Booking */
+  #book { background:var(--navy); color:#fff; }
+  #book .eyebrow { color:var(--sun); }
+  .book-card { background:#fff; color:var(--navy); border-radius:22px; padding:30px; margin-top:28px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; }
+  @media (max-width:960px){ .book-card{ grid-template-columns:1fr; padding:22px; } }
+  .book-card > div { min-width:0; }
+  .stephead { display:flex; align-items:center; gap:10px; font-weight:800; margin-bottom:12px; }
+  .stephead span { width:28px; height:28px; border-radius:50%; background:var(--sky-2); display:grid; place-items:center; font-size:.9rem; }
+  .opts { display:grid; gap:8px; }
+  .opt { text-align:left; font:inherit; background:#fff; border:2px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; color:var(--navy); }
+  .opt b { display:block; }
+  .opt small { color:var(--navy-2); }
+  .opt[aria-pressed=true] { border-color:var(--teal); background:var(--sky); box-shadow:inset 0 0 0 1px var(--teal); }
+  .opt[aria-pressed=true] b::after { content:" \2713"; color:var(--teal); }
+  .days { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px; }
+  .day { flex:none; width:58px; text-align:center; font:inherit; background:#fff; border:2px solid var(--line); border-radius:12px; padding:8px 0; cursor:pointer; color:var(--navy); line-height:1.25; }
+  .day small { display:block; font-size:.75rem; color:var(--navy-2); }
+  .day b { font-size:1.1rem; }
+  .day[aria-pressed=true] { border-color:var(--teal); background:var(--sky); }
+  .times { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .time { font:inherit; font-size:.9rem; font-weight:600; background:#fff; border:2px solid var(--line); border-radius:10px; padding:8px 0; cursor:pointer; color:var(--navy); }
+  .time[aria-pressed=true] { border-color:var(--teal); background:var(--teal); color:#fff; }
+  .time[aria-pressed=true]::before, .day[aria-pressed=true] b::after { content:"\2713 "; }
+  .day[aria-pressed=true] b::after { content:" \2713"; font-size:.8rem; }
+  @media (max-width:560px){ .days { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); overflow:visible; } .day { width:auto; } }
+  .demo-note { background:rgba(255,255,255,.08); border:1.5px dashed #8fb3c9; border-radius:10px; padding:10px 14px; font-size:.92rem; color:#e5edf3; max-width:620px; }
+  .time:disabled { background:#f1f4f6; color:#5d6b78; border-style:dashed; text-decoration:line-through; cursor:not-allowed; }
+  .legend { font-size:.8rem; color:var(--navy-2); margin-top:8px; }
+  .book-card label { display:block; font-size:.88rem; font-weight:700; margin:0 0 4px; }
+  .book-card input { width:100%; font:inherit; padding:11px 12px; border-radius:10px; border:2px solid #7d8f9b; margin-bottom:12px; color:var(--navy); }
+  .book-card input:focus { outline:3px solid var(--sky-2); border-color:var(--teal); }
+  .summary { background:var(--sky); border-radius:12px; padding:12px 14px; font-size:.92rem; margin-bottom:12px; }
+  .book-card .btn { width:100%; justify-content:center; }
+  .done { display:none; margin-top:12px; border-left:4px solid var(--sun); background:#fff8e6; border-radius:8px; padding:12px 14px; font-size:.92rem; }
+  .done.show { display:block; }
+
+  .info { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  @media (max-width:860px){ .info{ grid-template-columns:1fr; } }
+  .info h3 { margin-bottom:8px; }
+  .info ul { padding-left:1.1em; margin:0; color:var(--navy-2); }
+  .info table { border-collapse:collapse; width:100%; }
+  .info td { padding:5px 0; border-bottom:1px solid var(--line); color:var(--navy-2); }
+  .info td:last-child { text-align:right; color:var(--navy); font-weight:600; }
+
+  footer { background:#0b2238; color:#c3d2df; padding:36px 0; font-size:.9rem; }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer a { color:#9fdde4; }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample design by <a href="/#samples">Paladin Web Studio</a>. Kindred Motion is a fictional clinic. No real appointments are booked.</div>
+<div class="topbar"><div class="wrap"><span>Mon to Fri 7 am to 7 pm &middot; Sat 8 am to 12 pm</span><span>Call us: <a href="tel:+16125550187">(612) 555-0187</a></span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kindred Motion Physical Therapy home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0b6e78"/><path d="M11 27c3-8 6-12 9-12s4 6 9 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="10" r="3" fill="#ffc94d"/></svg>
+      <span>Kindred Motion<small>Physical Therapy</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a><a href="#expect">First visit</a><a href="#team">Our team</a><a href="#info">Insurance</a>
+      <a class="btn small" href="#book">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Physical therapy in Lakeview</div>
+        <h1>Move better. Hurt less. Get back to your life.</h1>
+        <p class="lead">One-on-one care from licensed physical therapists who take the time to listen. Book your first visit online in under a minute.</p>
+        <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn outline" href="tel:+16125550187">Call (612) 555-0187</a></div>
+        <div class="pills"><span>Same-week appointments</span><span>Most insurance plans</span><span>Free parking</span></div>
+      </div>
+      <div class="hero-img">
+        <img src="img/clinic-hero.webp" alt="A physical therapist guiding a smiling patient through a knee exercise" width="1600" height="900" fetchpriority="high">
+        <div class="float"><b>45 to 60 minute visits</b>one on one with your therapist</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">What we treat</div>
+      <h2>Care for the way you move</h2>
+      <p class="muted" style="max-width:620px">From a sore back to rehab after surgery, we build a plan around your goals and show you exercises you can do at home.</p>
+      <div class="services">
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M8 7h8M7 12h10M8 17h8"/></svg></div><h3>Back and neck pain</h3><p>Hands-on care and simple exercises to help ease pain and get you moving again.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Sports injuries</h3><p>Sprains, strains and overuse injuries, with a clear plan to get back in the game.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>Rehab after surgery</h3><p>Knee, hip and shoulder rehab that follows your surgeon's plan, step by step.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><path d="M12 4v8M8 20l4-8 4 8M6 9h12"/></svg></div><h3>Balance and fall prevention</h3><p>Build strength and confidence on your feet, at any age.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg></div><h3>Work injuries</h3><p>Lifting, repetitive strain and desk-related pain. We work with your employer's paperwork.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e78" stroke-width="2" stroke-linecap="round"><path d="M7 20c0-6 2-9 5-9s5 3 5 9M12 11V4"/><circle cx="12" cy="4" r="1.5"/></svg></div><h3>Pelvic health</h3><p>Private, respectful care for pelvic pain and recovery after pregnancy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expect" class="alt">
+    <div class="wrap expect">
+      <img src="img/clinic-room.webp" alt="The bright clinic exercise area with treatment tables and exercise equipment" width="1536" height="1024" loading="lazy">
+      <div>
+        <div class="eyebrow">Your first visit</div>
+        <h2>What to expect</h2>
+        <ol>
+          <li><b>We listen.</b> Tell us what hurts, what you've tried and what you want to get back to.</li>
+          <li><b>We check how you move.</b> A gentle exam of your movement, your symptoms and your goals.</li>
+          <li><b>You leave with a plan.</b> Clear next steps and a few exercises to start at home that day.</li>
+        </ol>
+        <p class="muted">Wear comfortable clothes and bring your insurance card and a photo ID.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="eyebrow">Our team</div>
+      <h2>Small clinic. Real attention.</h2>
+      <div class="team">
+        <div class="person"><div class="avatar" aria-hidden="true">MR</div><div><h3 style="margin:0">Dr. Maya Reyes, PT, DPT</h3><p>Founder. Sports and orthopedic care.</p></div></div>
+        <div class="person"><div class="avatar" aria-hidden="true">JO</div><div><h3 style="margin:0">Dr. James Okafor, PT, DPT</h3><p>Rehab after surgery. Balance.</p></div></div>
+        <div class="person"><div class="avatar" aria-hidden="true">LS</div><div><h3 style="margin:0">Dr. Lena Sorensen, PT, DPT</h3><p>Pelvic health. Back and neck pain.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="eyebrow">Book online</div>
+      <h2>Book your appointment</h2>
+      <p style="color:#c9d7e4;max-width:620px">Pick a visit type, choose a time that works, and you're set. We'll text you a reminder the day before.</p>
+      <p class="demo-note"><b>Interactive sample.</b> Try it out: no appointment or text message will be created.</p>
+      <div class="book-card">
+        <div>
+          <div class="stephead"><span>1</span>Visit type</div>
+          <div class="opts" id="types">
+            <button class="opt" aria-pressed="true" data-type="New patient evaluation" data-len="60 min"><b>New patient evaluation</b><small>60 minutes</small></button>
+            <button class="opt" aria-pressed="false" data-type="Follow-up visit" data-len="45 min"><b>Follow-up visit</b><small>45 minutes</small></button>
+            <button class="opt" aria-pressed="false" data-type="Free phone consult" data-len="15 min"><b>Free phone consult</b><small>15 minutes, not sure PT is right for you?</small></button>
+          </div>
+        </div>
+        <div>
+          <div class="stephead"><span>2</span>Day and time</div>
+          <div class="days" id="days" aria-label="Choose a day"></div>
+          <div class="times" id="times" aria-label="Choose a time"></div>
+          <p class="legend">Crossed-out times are already taken.</p>
+        </div>
+        <div>
+          <div class="stephead"><span>3</span>Your details</div>
+          <div class="summary" id="summary" aria-live="polite"></div>
+          <label for="pname">Full name</label><input id="pname" type="text" autocomplete="off">
+          <label for="pphone">Mobile phone</label><input id="pphone" type="tel" autocomplete="off">
+          <button class="btn" id="confirm">Confirm appointment</button>
+          <div class="done" id="done" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap info">
+      <div>
+        <h3>Insurance</h3>
+        <p class="muted" style="margin:0 0 8px">We're in network with most major plans, including:</p>
+        <ul><li>Medicare</li><li>Most major private plans</li><li>Many employer plans</li></ul>
+        <p class="muted" style="margin-top:8px">Not sure? Call us and we'll check for you before your visit.</p>
+        <p class="muted" style="font-size:.82rem;margin-top:8px"><i>Sample content. A real clinic would list its verified plans here.</i></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <table aria-label="Clinic hours"><tr><td>Monday to Friday</td><td>7 am to 7 pm</td></tr><tr><td>Saturday</td><td>8 am to 12 pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p class="muted" style="margin:0">1180 Harbor Avenue, Suite 200<br>Lakeview<br>Free parking behind the building. Elevator access.</p>
+        <p style="margin-top:10px"><a href="tel:+16125550187">(612) 555-0187</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; Kindred Motion Physical Therapy &middot; 1180 Harbor Avenue, Suite 200, Lakeview</div>
+    <div>Sample design by <a href="/">Paladin Web Studio</a>. Fictional clinic, people, address and phone.</div>
+  </div>
+</footer>
+
+<script>
+  const $ = s => document.querySelector(s);
+  const state = { type:'New patient evaluation', len:'60 min', day:null, time:null };
+  const slots = ['7:00 am','8:00 am','9:30 am','11:00 am','12:30 pm','2:00 pm','3:30 pm','5:00 pm','6:00 pm'];
+  const satSlots = ['8:00 am','9:30 am','11:00 am'];   // Saturday 8 am to 12 pm
+  const fmtDay = d => d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+  // next 8 open days (skip Sundays)
+  const days = []; const d = new Date(); d.setHours(12);
+  while (days.length < 8) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) days.push(new Date(d)); }
+  const slotsFor = di => days[di].getDay() === 6 ? satSlots : slots;
+  function taken(di, si) { return (di * 7 + si * 3) % 5 === 0 || (di === 0 && si < 3); }
+  function renderDays() {
+    $('#days').innerHTML = days.map((x, i) => `<button class="day" data-day="${i}" aria-pressed="${state.day === i}" aria-label="${fmtDay(x)}"><small>${x.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${x.getDate()}</b></button>`).join('');
+  }
+  function renderTimes() {
+    const di = state.day ?? 0;
+    $('#times').innerHTML = slotsFor(di).map((t, si) => {
+      const tk = taken(di, si);
+      return `<button class="time" data-time="${t}" ${tk ? 'disabled aria-label="' + t + ', taken"' : ''} aria-pressed="${state.time === t}">${t}</button>`;
+    }).join('');
+  }
+  function renderSummary() {
+    $('#summary').innerHTML = `<b>${state.type}</b> (${state.len})<br>` + (state.day !== null && state.time ? `${fmtDay(days[state.day])} at ${state.time}` : 'Pick a day and time');
+  }
+  const hideDone = () => $('#done').classList.remove('show');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.id === 'confirm') return;
+    let refocus = null;
+    if (b.dataset.type) { state.type = b.dataset.type; state.len = b.dataset.len; document.querySelectorAll('#types .opt').forEach(o => o.setAttribute('aria-pressed', o === b)); }
+    if (b.dataset.day) { state.day = +b.dataset.day; state.time = null; renderDays(); renderTimes(); refocus = `[data-day="${b.dataset.day}"]`; }
+    if (b.dataset.time) { state.time = b.dataset.time; renderTimes(); refocus = `[data-time="${b.dataset.time}"]`; }
+    if (refocus) document.querySelector(refocus)?.focus();
+    hideDone(); renderSummary();
+  });
+  ['#pname', '#pphone'].forEach(sel => $(sel).addEventListener('input', hideDone));
+  $('#confirm').addEventListener('click', () => {
+    const done = $('#done');
+    if (state.day === null || !state.time) { done.innerHTML = 'Please pick a day and a time first.'; done.classList.add('show'); return; }
+    const n = ($('#pname').value.trim() || 'the patient').replace(/[<>&"]/g, '');
+    done.innerHTML = `<b>Sample only: nothing was booked.</b> On a live site, this would book a ${state.type.toLowerCase()} for ${n} on ${fmtDay(days[state.day])} at ${state.time} and text a confirmation.`;
+    done.classList.add('show');
+  });
+  state.day = 1; renderDays(); renderTimes(); renderSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brass &amp; Bristle Barber Co. | Sample design by Paladin Web Studio</title>
+<meta name="description" content="Sample website for a fictional barbershop and salon, designed by Paladin Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#111a16; --bg-2:#18251f; --panel:#1f2e27; --cream:#f3ead8; --cream-2:#c9c0ad; --brass:#d4ad63; --brass-2:#b8924a; --line:#2f4238; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  :focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
+  .ticket :focus-visible { outline-color:#111a16; }
+  body { margin:0; background:var(--bg); color:var(--cream); font-family:Inter, system-ui, sans-serif; font-size:17px; line-height:1.6; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:var(--brass); }
+  h1,h2,h3 { font-family:Oswald, Impact, sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.02em; line-height:1.05; margin:0 0 .45em; }
+  h1 { font-size:clamp(2.8rem,7vw,5.2rem); }
+  h2 { font-size:clamp(2rem,4.5vw,3rem); }
+  h3 { font-size:1.25rem; letter-spacing:.04em; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+  .sample-bar { background:#f3ead8; color:#111a16; font-size:.82rem; text-align:center; padding:7px 12px; }
+  .sample-bar a { color:#111a16; font-weight:700; }
+  header { position:sticky; top:0; z-index:20; background:rgba(17,26,22,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--cream); font-family:Oswald, sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:1.15rem; line-height:1; }
+  .brand small { display:block; color:var(--brass); font-size:.7rem; letter-spacing:.3em; margin-top:3px; }
+  .brand svg { width:40px; height:40px; }
+  .nav nav { display:flex; align-items:center; gap:26px; }
+  .nav nav a { color:var(--cream); text-decoration:none; font-weight:500; font-size:.95rem; }
+  .nav nav a.btn { color:#111a16; }
+  @media (max-width:820px){ .nav nav a:not(.btn){ display:none; } }
+  .btn { display:inline-block; background:var(--brass); color:#111a16; font:inherit; font-weight:700; text-decoration:none; padding:13px 24px; border-radius:4px; border:0; cursor:pointer; letter-spacing:.02em; }
+  .btn:hover { background:#e3c07c; color:#111a16; }
+  .btn.ghost { background:transparent; color:var(--cream); border:1.5px solid var(--cream-2); }
+  .btn.small { padding:9px 16px; font-size:.9rem; }
+
+  .hero { position:relative; min-height:600px; display:flex; align-items:center; }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,16,13,.92) 0%, rgba(10,16,13,.7) 45%, rgba(10,16,13,.15) 85%); }
+  .hero .wrap { position:relative; z-index:1; width:100%; padding-top:60px; padding-bottom:60px; }
+  .hero .est { color:var(--brass); font-weight:600; letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; margin-bottom:14px; }
+  .hero p { font-size:1.15rem; max-width:470px; color:#e7dfcd; margin:0 0 28px; }
+  .hero .ctas { display:flex; flex-wrap:wrap; gap:12px; }
+  @media (max-width:760px){ .hero{ min-height:540px; align-items:flex-end; } .hero::after{ background:linear-gradient(0deg, rgba(10,16,13,.95) 0%, rgba(10,16,13,.7) 55%, rgba(10,16,13,.2) 100%);} }
+
+  .facts { background:var(--brass); color:#111a16; }
+  .facts .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-top:14px; padding-bottom:14px; font-weight:600; font-size:.95rem; }
+
+  section { padding:84px 0; }
+  .kicker { color:var(--brass); text-transform:uppercase; letter-spacing:.24em; font-size:.78rem; font-weight:700; margin-bottom:10px; }
+  .menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 60px; margin-top:30px; }
+  @media (max-width:820px){ .menu-grid{ grid-template-columns:1fr; } }
+  .svc { padding:16px 0; border-bottom:1px solid var(--line); }
+  .svc .top { display:flex; align-items:baseline; gap:10px; }
+  .svc .name { font-family:Oswald, sans-serif; text-transform:uppercase; letter-spacing:.04em; font-size:1.2rem; }
+  .svc .dots { flex:1; border-bottom:2px dotted #4b5f54; transform:translateY(-5px); }
+  .svc .price { font-family:Oswald, sans-serif; font-size:1.25rem; color:var(--brass); }
+  .svc p { margin:2px 0 0; color:var(--cream-2); font-size:.92rem; }
+  .svc .len { color:var(--cream-2); font-size:.82rem; }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .split img { border-radius:6px; aspect-ratio:1; object-fit:cover; }
+  @media (max-width:860px){ .split{ grid-template-columns:1fr; gap:30px; } }
+  .barbers { display:grid; gap:14px; margin-top:22px; }
+  .barber { display:flex; gap:16px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px; }
+  .mono { width:56px; height:56px; border-radius:50%; border:2px solid var(--brass); display:grid; place-items:center; font-family:Oswald, sans-serif; font-size:1.2rem; color:var(--brass); flex:none; }
+  .barber h3 { margin:0; font-size:1.1rem; }
+  .barber p { margin:0; color:var(--cream-2); font-size:.9rem; }
+
+  /* Booking */
+  #book { background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .booker { display:grid; grid-template-columns:1.3fr .9fr; gap:28px; margin-top:28px; align-items:start; }
+  @media (max-width:900px){ .booker{ grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:24px; }
+  .panel h3 { font-size:1rem; letter-spacing:.12em; color:var(--brass); margin:0 0 12px; }
+  .panel h3:not(:first-child) { margin-top:22px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font:inherit; font-size:.92rem; font-weight:600; background:transparent; color:var(--cream); border:1.5px solid #4b5f54; border-radius:4px; padding:8px 14px; cursor:pointer; }
+  .chip:hover { border-color:var(--brass); }
+  .chip[aria-pressed=true] { background:var(--brass); color:#111a16; border-color:var(--brass); }
+  .chip[aria-pressed=true]::before { content:"\2713 "; }
+  .chip { min-height:40px; }
+  .demo-note { border:1.5px dashed #6b7f73; border-radius:6px; padding:10px 14px; font-size:.92rem; color:var(--cream-2); margin:0; max-width:640px; }
+  .chip:disabled { color:#8b9a91; border-style:dashed; text-decoration:line-through; cursor:not-allowed; background:transparent; }
+  .legend { font-size:.8rem; color:var(--cream-2); margin:8px 0 0; }
+  .booker > * { min-width:0; }
+  .ticket { background:var(--cream); color:#111a16; border-radius:8px; padding:24px; position:sticky; top:90px; }
+  .ticket h3 { color:#111a16; margin-bottom:14px; }
+  .ticket dl { margin:0 0 16px; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:.95rem; }
+  .ticket dt { font-weight:700; }
+  .ticket dd { margin:0; text-align:right; }
+  .ticket label { display:block; font-weight:700; font-size:.85rem; margin-bottom:4px; }
+  .ticket input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid #7d725d; border-radius:4px; margin-bottom:12px; background:#fff; }
+  .ticket .btn { width:100%; background:#111a16; color:var(--cream); }
+  .ticket .btn:hover { background:#24352d; }
+  .ok { display:none; margin-top:12px; border-top:2px dashed #b6ab95; padding-top:12px; font-size:.92rem; }
+  .ok.show { display:block; }
+
+  .visit { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  @media (max-width:820px){ .visit{ grid-template-columns:1fr; } }
+  .visit table { width:100%; border-collapse:collapse; }
+  .visit td { padding:6px 0; border-bottom:1px solid var(--line); color:var(--cream-2); }
+  .visit td:last-child { text-align:right; color:var(--cream); }
+  footer { border-top:1px solid var(--line); padding:34px 0; font-size:.88rem; color:var(--cream-2); }
+  footer .wrap { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample design by <a href="/#samples">Paladin Web Studio</a>. Brass &amp; Bristle is a fictional business. No real bookings are made.</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Brass and Bristle Barber Co. home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#d4ad63" stroke-width="2"/><path d="M13 12l14 16M27 12 13 28" stroke="#f3ead8" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="28" r="3" fill="none" stroke="#d4ad63" stroke-width="2"/><circle cx="27" cy="28" r="3" fill="none" stroke="#d4ad63" stroke-width="2"/></svg>
+      <span>Brass &amp; Bristle<small>Barber Co.</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#visit">Visit</a><a class="btn small" href="#book">Book a chair</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="img/barber-hero.webp" alt="A barber giving a client a careful fade haircut in a warm, dark green barbershop" width="1600" height="900" fetchpriority="high">
+    <div class="wrap">
+      <div class="est">Barbershop and salon &middot; Eastside</div>
+      <h1>Sharp cuts.<br>Easy booking.</h1>
+      <p>Classic cuts, clean fades and hot towel shaves on Juniper Street. Book your chair in thirty seconds. Walk-ins welcome when we have room.</p>
+      <div class="ctas"><a class="btn" href="#book">Book a chair</a><a class="btn ghost" href="#services">See prices</a></div>
+    </div>
+  </section>
+  <div class="facts"><div class="wrap"><span>Tue to Fri 9 am to 7 pm &middot; Sat 9 am to 5 pm</span><span>88 Juniper Street, Eastside</span><span>(720) 555-0163</span></div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="kicker">The menu</div>
+      <h2>Services and prices</h2>
+      <div class="menu-grid">
+        <div class="svc"><div class="top"><span class="name">Classic cut</span><span class="dots"></span><span class="price">$32</span></div><p>Scissor or clipper cut, wash and style. <span class="len">30 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Skin fade</span><span class="dots"></span><span class="price">$38</span></div><p>Down-to-the-skin fade, blended clean. <span class="len">40 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Beard trim</span><span class="dots"></span><span class="price">$20</span></div><p>Shape, line-up and beard oil. <span class="len">20 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Cut + beard</span><span class="dots"></span><span class="price">$50</span></div><p>The full refresh. <span class="len">50 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Hot towel shave</span><span class="dots"></span><span class="price">$40</span></div><p>Straight razor, hot towels, cool finish. <span class="len">40 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Kids cut</span><span class="dots"></span><span class="price">$25</span></div><p>Ages 12 and under. Patience included. <span class="len">25 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Cut and style</span><span class="dots"></span><span class="price">$55</span></div><p>Longer hair, shaped and styled. <span class="len">45 min</span></p></div>
+        <div class="svc"><div class="top"><span class="name">Color</span><span class="dots"></span><span class="price">from $75</span></div><p>Gray blending to full color. Call for a consult and quote. <span class="len">60 min+</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="barbers" style="padding-top:0">
+    <div class="wrap split">
+      <img src="img/barber-detail.webp" alt="Close-up of a stylist trimming a client's wavy hair with scissors and a comb" width="800" height="800" loading="lazy">
+      <div>
+        <div class="kicker">The chairs</div>
+        <h2>Pick your barber</h2>
+        <p style="color:var(--cream-2)">Three chairs, three people who care about getting it right. Book with your favorite, or take the first open chair.</p>
+        <div class="barbers">
+          <div class="barber"><div class="mono" aria-hidden="true">DV</div><div><h3>Dante V.</h3><p>Fades, tapers and line-ups</p></div></div>
+          <div class="barber"><div class="mono" aria-hidden="true">RK</div><div><h3>Rosa K.</h3><p>Longer cuts, color and styling</p></div></div>
+          <div class="barber"><div class="mono" aria-hidden="true">TM</div><div><h3>Theo M.</h3><p>Classic cuts and hot towel shaves</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="kicker">Book online</div>
+      <h2>Book a chair</h2>
+      <p class="demo-note"><b>Interactive sample.</b> Try it out: no booking or text message will be created.</p>
+      <div class="booker">
+        <div class="panel">
+          <h3>1. Service</h3>
+          <div class="chips" id="svc"></div>
+          <h3>2. Barber</h3>
+          <div class="chips" id="who"></div>
+          <h3>3. Day</h3>
+          <div class="chips" id="day"></div>
+          <h3>4. Time</h3>
+          <div class="chips" id="time"></div>
+          <p class="legend">Crossed-out times are booked.</p>
+        </div>
+        <aside class="ticket" aria-label="Your booking">
+          <h3>Your booking</h3>
+          <dl id="sum"></dl>
+          <label for="bname">Name</label><input id="bname" type="text" autocomplete="off">
+          <label for="bphone">Mobile phone</label><input id="bphone" type="tel" autocomplete="off">
+          <button class="btn" id="go">Book it</button>
+          <div class="ok" id="ok" role="status"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit">
+      <div><div class="kicker">Find us</div><h3>88 Juniper Street</h3><p style="color:var(--cream-2);margin:0">Eastside, next to the hardware store.<br>Free parking on the side street.</p></div>
+      <div><div class="kicker">Hours</div><table aria-label="Hours"><tr><td>Sun and Mon</td><td>Closed</td></tr><tr><td>Tue to Fri</td><td>9 am to 7 pm</td></tr><tr><td>Saturday</td><td>9 am to 5 pm</td></tr></table></div>
+      <div><div class="kicker">Questions</div><p style="color:var(--cream-2);margin:0">Call or text <a href="tel:+17205550163">(720) 555-0163</a>.<br>Running late? Text us and we'll hold your chair for 10 minutes.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>&copy; Brass &amp; Bristle Barber Co. &middot; 88 Juniper Street, Eastside</span><span>Sample design by <a href="/">Paladin Web Studio</a>. Fictional business, people, address and phone.</span></div></footer>
+
+<script>
+  const $ = s => document.querySelector(s);
+  // [name, price, minutes]
+  const services = [['Classic cut',32,30],['Skin fade',38,40],['Beard trim',20,20],['Cut + beard',50,50],['Hot towel shave',40,40],['Kids cut',25,25],['Cut and style',55,45]];
+  const barbers = ['First available','Dante V.','Rosa K.','Theo M.'];
+  const starts = [540,585,630,675,720,810,855,900,945,990,1035,1080];   // minutes after midnight
+  const closeAt = d => d.getDay() === 6 ? 17 * 60 : 19 * 60;            // Sat 5 pm, Tue-Fri 7 pm
+  const label = m => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h > 12 ? h - 12 : h}:${mm} ${h >= 12 ? 'pm' : 'am'}`; };
+  const days = []; const d = new Date(); d.setHours(12);
+  while (days.length < 6) { d.setDate(d.getDate() + 1); if (d.getDay() > 1) days.push(new Date(d)); }
+  const st = { svc:1, who:0, day:0, time:null };
+  const busyFor = (di, ti, b) => ((di + 2) * (ti + 3) + b * 5) % 4 === 0;   // b = 1..3 real barbers
+  const busy = (di, ti, who) => who === 0 ? [1, 2, 3].every(b => busyFor(di, ti, b)) : busyFor(di, ti, who);
+  const slotTimes = () => starts.filter(m => m + services[st.svc][2] <= closeAt(days[st.day]));
+  function chips(el, arr, key, fmt, dis) {
+    $(el).innerHTML = arr.map((x, i) => `<button class="chip" data-k="${key}" data-i="${i}" aria-pressed="${st[key] === i}" ${dis && dis(i) ? 'disabled' : ''}>${fmt(x, i)}</button>`).join('');
+  }
+  function render() {
+    chips('#svc', services, 'svc', x => `${x[0]} &middot; $${x[1]}`);
+    chips('#who', barbers, 'who', x => x);
+    chips('#day', days, 'day', x => x.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }));
+    chips('#time', slotTimes(), 'time', x => label(x), i => busy(st.day, i, st.who));
+    $('#sum').innerHTML = `<dt>Service</dt><dd>${services[st.svc][0]}</dd><dt>Barber</dt><dd>${barbers[st.who]}</dd><dt>When</dt><dd>${days[st.day].toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric' })}${st.time !== null ? ', ' + label(slotTimes()[st.time]) : ''}</dd><dt>Price</dt><dd>$${services[st.svc][1]}</dd>`;
+  }
+  const hideOk = () => $('#ok').classList.remove('show');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.dataset.k, i = b.dataset.i;
+    st[k] = +i;
+    if (k !== 'time') st.time = null;
+    hideOk(); render();
+    document.querySelector(`button[data-k="${k}"][data-i="${i}"]`)?.focus();
+  });
+  ['#bname', '#bphone'].forEach(sel => $(sel).addEventListener('input', hideOk));
+  $('#go').addEventListener('click', () => {
+    const ok = $('#ok');
+    if (st.time === null) { ok.textContent = 'Pick a time first.'; ok.classList.add('show'); return; }
+    const n = ($('#bname').value.trim() || 'you').replace(/[<>&"]/g, '');
+    ok.innerHTML = `<b>Sample only: nothing was booked.</b> On a live site, this would hold a chair for ${n} at ${label(slotTimes()[st.time])} and text a reminder.`;
+    ok.classList.add('show');
+  });
+  render();
+</script>
+</body>
+</html>

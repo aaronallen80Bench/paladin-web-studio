@@ -1,0 +1,84 @@
+/* Paladin Web Studio — shared styles (index, privacy, thanks) */
+:root {
+  --ink: #14213d;          /* deep navy text */
+  --ink-2: #3b4763;        /* secondary text */
+  --muted: #5b6478;
+  --bg: #fbf8f2;           /* warm paper */
+  --bg-2: #f3ede2;
+  --card: #ffffff;
+  --line: #e4dccd;
+  --brand: #1f4fb8;        /* strong blue */
+  --brand-dark: #173c8c;
+  --brand-soft: #e6edfb;
+  --gold: #f2b632;         /* warm accent */
+  --gold-soft: #fdf1d3;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(20,33,61,.06), 0 8px 24px rgba(20,33,61,.08);
+  --max: 1140px;
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+}
+img { max-width: 100%; display: block; height: auto; }
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); font-weight: 650; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.section { padding: 80px 0; }
+.section.alt { background: var(--bg-2); }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin-bottom: .6em; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 640px; }
+.center { text-align: center; }
+.center .lead { margin-left: auto; margin-right: auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 100; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.site-footer :focus-visible, .care :focus-visible { outline-color: var(--gold); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  padding: 14px 22px; border-radius: 999px; font-weight: 650; font-size: 1rem;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: inherit;
+  transition: background .15s, transform .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); color: #fff; transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { background: #fff; color: var(--ink); }
+.btn-sm { padding: 9px 16px; font-size: .92rem; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(251,248,242,.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-head); font-weight: 650; font-size: 1.2rem; white-space: nowrap; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.nav-links { display: flex; gap: 22px; align-items: center; }
+.nav-links a { color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: .95rem; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
+@media (max-width: 860px) { .nav-links { gap: 14px; } .nav-links a:not(.btn):not([href="#pricing"]) { display: none; } .section { padding: 56px 0; } }
+@media (max-width: 420px) { .logo span.long { display: none; } }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #d7dceb; padding: 48px 0 36px; font-size: .95rem; }
+.site-footer a { color: #fff; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+.site-footer .logo { color: #fff; }
+.site-footer small { color: #aab3c9; }
+
+/* Simple content pages */
+.page { padding: 56px 0 80px; }
+.page .wrap { max-width: 760px; }
+.page h2 { font-size: 1.5rem; margin-top: 1.6em; }
+.page ul { padding-left: 1.2em; }

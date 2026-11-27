@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Fern Bakehouse | Sample design by Paladin Web Studio</title>
+<meta name="description" content="Sample website for a fictional neighborhood bakery, designed by Paladin Web Studio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fbf3e8; --cream-2:#f4e6d2; --brown:#3a2a1f; --brown-2:#6b5444; --terra:#a84a28; --terra-dark:#8a3b1e; --sage:#dfe5d3; --line:#e8d8c2; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  :focus-visible { outline: 3px solid var(--terra); outline-offset: 2px; }
+  body { margin:0; background:var(--cream); color:var(--brown); font-family:"Work Sans", system-ui, sans-serif; font-size:17px; line-height:1.6; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color: var(--terra); }
+  h1,h2,h3 { font-family:"DM Serif Display", Georgia, serif; font-weight:400; line-height:1.1; margin:0 0 .4em; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.35rem; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+  .sample-bar { background:#2b2520; color:#f4ece0; font-size:.82rem; text-align:center; padding:7px 12px; }
+  .sample-bar a { color:#ffd9a8; }
+  header { background:var(--cream); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--brown); font-family:"DM Serif Display", serif; font-size:1.5rem; }
+  .brand svg { width:34px; height:34px; }
+  .nav nav { display:flex; gap:26px; align-items:center; }
+  .nav nav a { color:var(--brown); text-decoration:none; font-weight:500; }
+  .nav nav a.btn { color:#fff; }
+  .btn { display:inline-block; background:var(--terra); color:#fff; text-decoration:none; font-weight:600; padding:13px 24px; border-radius:8px; border:0; font:inherit; font-weight:600; cursor:pointer; }
+  .btn:hover { background:var(--terra-dark); color:#fff; }
+  .btn.light { background:#fff; color:var(--brown); }
+  .btn.small { padding:9px 16px; font-size:.95rem; }
+  @media (max-width:760px){ .nav nav a:not(.btn){ display:none; } }
+
+  .hero { position:relative; min-height:560px; display:flex; align-items:flex-end; color:#fff; }
+  .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(43,30,20,.82) 0%, rgba(43,30,20,.55) 45%, rgba(43,30,20,.05) 80%); }
+  .hero .wrap { position:relative; z-index:1; padding-top:80px; padding-bottom:70px; width:100%; }
+  .hero h1 { max-width:620px; }
+  .hero h1 em { color:#ffd9a8; }
+  .hero p { max-width:480px; font-size:1.15rem; margin:0 0 26px; color:#f6ece0; }
+  .hero .ctas { display:flex; gap:12px; flex-wrap:wrap; }
+  @media (max-width:760px){ .hero { min-height:520px; } .hero::after{ background:linear-gradient(0deg, rgba(43,30,20,.9) 0%, rgba(43,30,20,.6) 55%, rgba(43,30,20,.15) 100%);} }
+
+  .strip { background:var(--brown); color:#f4ece0; }
+  .strip .wrap { display:flex; flex-wrap:wrap; gap:8px 34px; padding-top:14px; padding-bottom:14px; font-size:.95rem; }
+  .strip b { color:#ffd9a8; font-weight:600; }
+
+  section { padding:84px 0; }
+  .story { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .story img { border-radius:200px 200px 16px 16px; aspect-ratio:4/5; object-fit:cover; width:100%; max-width:460px; }
+  .kicker { font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--terra); margin-bottom:10px; }
+  .story ul { list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px; }
+  .story li { display:flex; gap:12px; align-items:flex-start; }
+  .story li span { flex:none; width:28px; height:28px; border-radius:50%; background:var(--sage); display:grid; place-items:center; font-size:.9rem; }
+  @media (max-width:860px){ .story { grid-template-columns:1fr; gap:30px; } }
+
+  /* Order */
+  #order { background:var(--cream-2); }
+  .order-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:26px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+  .tabs button { font:inherit; font-weight:600; border:1.5px solid var(--brown); background:transparent; color:var(--brown); padding:8px 18px; border-radius:999px; cursor:pointer; }
+  .tabs button[aria-pressed=true] { background:var(--brown); color:#fff; }
+  .order-grid { display:grid; grid-template-columns:1fr 340px; gap:28px; align-items:start; }
+  @media (max-width:960px){ .order-grid { grid-template-columns:1fr; } }
+  .items { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .catimg { grid-column:1/-1; width:100%; height:200px; object-fit:cover; border-radius:14px; }
+  .demo-note { background:#fff; border:1.5px dashed var(--brown-2); border-radius:10px; padding:10px 14px; font-size:.92rem; margin:0 0 20px; }
+  @media (max-width:640px){ .items { grid-template-columns:1fr; } }
+  .item { background:#fff; border-radius:14px; padding:18px; display:flex; gap:14px; border:1px solid var(--line); }
+  .item img { width:88px; height:88px; object-fit:cover; border-radius:10px; flex:none; }
+  .item .ph { width:88px; height:88px; border-radius:10px; flex:none; background:var(--sage); display:grid; place-items:center; font-family:"DM Serif Display", serif; font-size:1.6rem; color:var(--brown-2); }
+  .item h3 { font-size:1.15rem; margin:0 0 2px; }
+  .item p { margin:0 0 10px; font-size:.92rem; color:var(--brown-2); line-height:1.45; }
+  .item .row { display:flex; justify-content:space-between; align-items:center; }
+  .item .price { font-weight:700; }
+  .add { font:inherit; font-weight:600; font-size:.9rem; background:var(--cream); color:var(--brown); border:1.5px solid var(--brown); border-radius:8px; padding:5px 14px; cursor:pointer; }
+  .add:hover { background:var(--brown); color:#fff; }
+  .tag { font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background:var(--cream-2); border-radius:4px; padding:2px 6px; margin-left:6px; vertical-align:middle; font-family:"Work Sans", sans-serif; }
+
+  .cart { background:#fff; border-radius:16px; padding:22px; border:1px solid var(--line); position:sticky; top:90px; }
+  .cart h3 { display:flex; justify-content:space-between; align-items:center; }
+  .cart .empty { color:var(--brown-2); font-size:.95rem; }
+  .line { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:.95rem; }
+  .qty { display:flex; align-items:center; gap:6px; }
+  .qty button { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--brown); background:#fff; cursor:pointer; font-weight:700; line-height:1; color:var(--brown); }
+  .total { display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem; margin:14px 0; }
+  .cart label { display:block; font-size:.88rem; font-weight:600; margin:10px 0 4px; }
+  .cart select, .cart input { width:100%; font:inherit; padding:10px 12px; border-radius:8px; border:1.5px solid #8f765b; background:#fff; color:var(--brown); }
+  .cart .btn { width:100%; margin-top:16px; }
+  .cart .btn[disabled] { opacity:.5; cursor:not-allowed; }
+  .confirm { display:none; margin-top:14px; background:var(--sage); border-radius:10px; padding:12px 14px; font-size:.92rem; }
+  .confirm.show { display:block; }
+
+  /* Visit */
+  .visit { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch; }
+  @media (max-width:860px){ .visit { grid-template-columns:1fr; } }
+  .hours { width:100%; border-collapse:collapse; margin-top:10px; }
+  .hours td { padding:9px 0; border-bottom:1px solid var(--line); }
+  .hours td:last-child { text-align:right; font-weight:600; }
+  .map { border-radius:16px; overflow:hidden; background:#efe2cf; min-height:300px; position:relative; }
+  .map svg { width:100%; height:100%; display:block; }
+
+  footer { background:var(--brown); color:#e9dccb; padding:40px 0; font-size:.92rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer a { color:#ffd9a8; }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample design by <a href="/#samples">Paladin Web Studio</a>. Little Fern Bakehouse is a fictional business. No real orders are taken.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Little Fern Bakehouse home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#dfe5d3"/><path d="M20 32V12" stroke="#3a2a1f" stroke-width="2" stroke-linecap="round"/><path d="M20 14c-4-1-7 1-8 4 4 1 7 0 8-4ZM20 20c4-1 7 1 8 4-4 1-7 0-8-4ZM20 25c-4-1-7 1-8 4 4 1 7 0 8-4ZM20 15c3-2 6-1 7 2-3 1-6 0-7-2Z" fill="#3a2a1f"/></svg>
+      Little Fern
+    </a>
+    <nav aria-label="Main">
+      <a href="#story">Our bakery</a>
+      <a href="#order">Menu</a>
+      <a href="#visit">Visit</a>
+      <a class="btn small" href="#order">Order for pickup</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="img/cafe-hero.webp" alt="Inside Little Fern Bakehouse: a pastry case full of croissants and fruit tarts, with sourdough loaves on the shelves" width="1600" height="900" fetchpriority="high">
+    <div class="wrap">
+      <h1>Baked this morning, <em>a block from home.</em></h1>
+      <p>Sourdough, flaky pastries and good coffee on Alder Street. Order ahead and skip the line.</p>
+      <div class="ctas"><a class="btn" href="#order">Order for pickup</a><a class="btn light" href="#visit">Hours and directions</a></div>
+    </div>
+  </section>
+
+  <div class="strip"><div class="wrap">
+    <span><b>Hours</b> Tue to Fri 7 to 3 &middot; Sat 7 to 4 &middot; Sun 8 to 2</span>
+    <span><b>Find us</b> 214 Alder Street, Millbrook</span>
+    <span><b>Call</b> <a href="tel:+15035550142" style="color:inherit">(503) 555-0142</a></span>
+  </div></div>
+
+  <section id="story">
+    <div class="wrap story">
+      <img src="img/cafe-bread.webp" alt="Three rustic sourdough loaves on a floured linen cloth" width="800" height="800" loading="lazy">
+      <div>
+        <div class="kicker">Our bakery</div>
+        <h2>Slow bread for a busy neighborhood.</h2>
+        <p>Every loaf at Little Fern gets two days to rise. We bake in small batches from 4 am, so the case is full when you walk in and the bread is still warm at lunch.</p>
+        <p>Grab a croissant on the way to work, pick up a loaf for dinner, or order a dozen cinnamon rolls for the office.</p>
+        <ul>
+          <li><span>1</span><div><b>Order online</b> by 9 pm for next-morning pickup.</div></li>
+          <li><span>2</span><div><b>Pick your time.</b> We'll have it bagged and waiting.</div></li>
+          <li><span>3</span><div><b>Skip the line.</b> Your order is on the shelf by the door.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="order-head">
+        <div><div class="kicker">Order for pickup</div><h2 style="margin:0">Today's menu</h2></div>
+        <div class="tabs" role="group" aria-label="Menu category">
+          <button aria-pressed="true" aria-controls="items" data-cat="pastry">Pastries</button>
+          <button aria-pressed="false" aria-controls="items" data-cat="bread">Bread</button>
+          <button aria-pressed="false" aria-controls="items" data-cat="coffee">Coffee</button>
+        </div>
+      </div>
+      <p class="demo-note"><b>Interactive sample.</b> Try it out: no order, payment or message will be created.</p>
+      <div class="order-grid">
+        <div class="items" id="items"></div>
+        <aside class="cart" aria-label="Your order">
+          <h3>Your order <span id="count" style="font-family:Work Sans;font-size:.9rem;font-weight:600"></span></h3>
+          <div id="lines"><p class="empty">Nothing here yet. Tap <b>Add</b> on anything that looks good.</p></div>
+          <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+          <label for="pickup">Pickup time</label>
+          <select id="pickup"></select>
+          <label for="cname">Name for the order</label>
+          <input id="cname" type="text" placeholder="First name" autocomplete="off">
+          <button class="btn" id="place" disabled>Place pickup order</button>
+          <div class="confirm" id="confirm" role="status"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit">
+      <div>
+        <div class="kicker">Visit</div>
+        <h2>Come say hi.</h2>
+        <p>214 Alder Street, Millbrook<br>Street parking and a bike rack out front.</p>
+        <table class="hours" aria-label="Opening hours">
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday to Friday</td><td>7:00 am to 3:00 pm</td></tr>
+          <tr><td>Saturday</td><td>7:00 am to 4:00 pm</td></tr>
+          <tr><td>Sunday</td><td>8:00 am to 2:00 pm</td></tr>
+        </table>
+        <p style="margin-top:20px"><a class="btn" href="#order">Order for pickup</a></p>
+      </div>
+      <div class="map" role="img" aria-label="Simple map showing the bakery on Alder Street near the park">
+        <svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="360" fill="#efe2cf"/>
+          <rect x="300" y="30" width="170" height="120" rx="14" fill="#dfe5d3"/>
+          <g stroke="#fff" stroke-width="22" fill="none"><path d="M0 200h500M180 0v360M420 180v180"/><path d="M0 70 500 110" stroke-width="14"/></g>
+          <circle cx="180" cy="200" r="16" fill="#a84a28"/><circle cx="180" cy="200" r="6" fill="#fff"/>
+          <text x="200" y="245" font-family="Work Sans, sans-serif" font-size="16" font-weight="600" fill="#3a2a1f">Little Fern, 214 Alder St</text>
+          <text x="330" y="96" font-family="Work Sans, sans-serif" font-size="14" fill="#3a2a1f">Millbrook Park</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; Little Fern Bakehouse &middot; 214 Alder Street, Millbrook &middot; (503) 555-0142</div>
+    <div>Sample design by <a href="/">Paladin Web Studio</a>. Fictional business, address and phone.</div>
+  </div>
+</footer>
+
+<script>
+  const menu = [
+    { id:'croissant', cat:'pastry', name:'Butter croissant', desc:'Three days of folding. Shatters when you bite it.', price:4.25 },
+    { id:'cinnamon', cat:'pastry', name:'Cardamom cinnamon roll', desc:'Soft, spiced, with a thin vanilla glaze.', price:4.75, tag:'Favorite' },
+    { id:'tart', cat:'pastry', name:'Seasonal fruit tart', desc:'Vanilla custard and whatever fruit looks best this week.', price:6.50 },
+    { id:'scone', cat:'pastry', name:'Cheddar chive scone', desc:'Savory, crumbly and great with soup.', price:4.00 },
+    { id:'sourdough', cat:'bread', name:'Country sourdough', desc:'Our everyday loaf. Crisp crust, open crumb.', price:9.00 },
+    { id:'seeded', cat:'bread', name:'Seeded rye', desc:'Sunflower, flax and sesame. Dense and nutty.', price:10.00 },
+    { id:'baguette', cat:'bread', name:'Baguette', desc:'Baked twice a day. Best eaten on the walk home.', price:4.50 },
+    { id:'focaccia', cat:'bread', name:'Rosemary focaccia', desc:'Olive oil, sea salt and fresh rosemary.', price:7.00 },
+    { id:'latte', cat:'coffee', name:'Latte', desc:'Double shot with steamed milk. Oat milk on request.', price:5.00 },
+    { id:'drip', cat:'coffee', name:'Drip coffee', desc:'Medium roast from a local roaster. Free refills.', price:3.00 },
+    { id:'cappuccino', cat:'coffee', name:'Cappuccino', desc:'Equal parts espresso, milk and foam.', price:4.75 },
+    { id:'chai', cat:'coffee', name:'House chai', desc:'Brewed here with whole spices and black tea.', price:5.25 }
+  ];
+  const cart = {};
+  const $ = s => document.querySelector(s);
+  const fmt = n => '$' + n.toFixed(2);
+  const catImg = { pastry:['img/cafe-pastry.webp','Butter croissants and a cinnamon roll with a latte'], bread:['img/cafe-bread.webp','Sourdough loaves on a linen cloth'], coffee:['img/cafe-coffee.webp','A barista pouring a cappuccino'] };
+  // One hours table drives the pickup times (0 = Sunday). Monday closed.
+  const hours = { 0:[8,14], 2:[7,15], 3:[7,15], 4:[7,15], 5:[7,15], 6:[7,16] };
+  function fillPickup() {
+    const sel = $('#pickup'), opts = []; const d = new Date(); d.setHours(12);
+    while (opts.length < 15) {
+      d.setDate(d.getDate() + 1); const h = hours[d.getDay()]; if (!h) continue;
+      const day = d.toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric' });
+      for (let t = h[0]; t < h[1]; t++) opts.push(`${day}, ${t > 12 ? t - 12 : t}:00 ${t >= 12 ? 'pm' : 'am'}`);
+    }
+    sel.innerHTML = opts.map((o, i) => `<option${i === 1 ? ' selected' : ''}>${o}</option>`).join('');
+  }
+  function hideConfirm() { $('#confirm').classList.remove('show'); }
+  function renderItems(cat) {
+    const ci = catImg[cat];
+    $('#items').innerHTML = `<img class="catimg" src="${ci[0]}" alt="${ci[1]}" width="800" height="800" loading="lazy" decoding="async">` + menu.filter(m => m.cat === cat).map(m => `
+      <div class="item">
+        <div style="flex:1">
+          <h3>${m.name}${m.tag ? `<span class="tag">${m.tag}</span>` : ''}</h3>
+          <p>${m.desc}</p>
+          <div class="row"><span class="price">${fmt(m.price)}</span><button class="add" data-id="${m.id}" aria-label="Add ${m.name}">Add</button></div>
+        </div>
+      </div>`).join('');
+  }
+  function renderCart(focusSel) {
+    const ids = Object.keys(cart).filter(k => cart[k] > 0);
+    let total = 0, count = 0;
+    $('#lines').innerHTML = ids.length ? ids.map(id => {
+      const m = menu.find(x => x.id === id); total += m.price * cart[id]; count += cart[id];
+      return `<div class="line"><span>${m.name}</span><span class="qty"><button data-dec="${id}" aria-label="One less ${m.name}">&minus;</button><span aria-label="${cart[id]} in order">${cart[id]}</span><button data-inc="${id}" aria-label="One more ${m.name}">+</button></span><span>${fmt(m.price * cart[id])}</span></div>`;
+    }).join('') : '<p class="empty">Nothing here yet. Tap <b>Add</b> on anything that looks good.</p>';
+    $('#total').textContent = fmt(total);
+    $('#count').textContent = count ? `${count} item${count > 1 ? 's' : ''}` : '';
+    $('#place').disabled = !count;
+    if (focusSel) { const el = document.querySelector(focusSel); (el || $('.cart h3')).focus(); }
+  }
+  $('.cart h3').tabIndex = -1;
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cat) { document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b === t)); renderItems(t.dataset.cat); }
+    if (t.dataset.id) { cart[t.dataset.id] = (cart[t.dataset.id] || 0) + 1; hideConfirm(); renderCart(); t.textContent = 'Added'; setTimeout(() => t.textContent = 'Add', 900); }
+    if (t.dataset.inc) { cart[t.dataset.inc]++; hideConfirm(); renderCart(`[data-inc="${t.dataset.inc}"]`); }
+    if (t.dataset.dec) { cart[t.dataset.dec]--; hideConfirm(); renderCart(`[data-dec="${t.dataset.dec}"]`); }
+  });
+  $('#pickup').addEventListener('change', hideConfirm);
+  $('#cname').addEventListener('input', hideConfirm);
+  $('#place').addEventListener('click', () => {
+    const name = ($('#cname').value.trim() || 'friend').replace(/[<>&"]/g, '');
+    $('#confirm').innerHTML = `<b>Sample only: no order was placed.</b> On a live site, ${name} would pay at checkout and the bakery would get the order for pickup on ${$('#pickup').value}.`;
+    $('#confirm').classList.add('show');
+  });
+  fillPickup(); renderItems('pastry'); renderCart();
+</script>
+</body>
+</html>
